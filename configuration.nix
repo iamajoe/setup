@@ -185,6 +185,44 @@ in
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
+      # enable the compatibility layer with various
+      # not necessarily required but some applications do need
+      # like for example discord
+      glib
+      gtk3
+      nss
+      nspr
+      atk
+      cairo
+      cups
+      dbus
+      expat
+      fontconfig
+      freetype
+      libGL
+      libgbm
+      libnotify
+      libpulseaudio
+      libxkbcommon
+      mesa
+      pango
+      stdenv.cc.cc.lib
+      alsa-lib
+      libdrm
+      libx11
+      libxcb
+      libxcomposite
+      libxcursor
+      libxdamage
+      libxext
+      libxfixes
+      libxi
+      libxrandr
+      libxrender
+      libxscrnsaver
+      libxtst
+
+      # required for this portion
       stdenv.cc.cc
       zlib
       openssl
