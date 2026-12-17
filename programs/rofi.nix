@@ -8,8 +8,6 @@ in
 {
   environment.systemPackages = [
     pkgs.rofi
-    pkgs.alacritty
-    pkgs.firefox
     pkgs.jq
     pkgs.libnotify
   ];

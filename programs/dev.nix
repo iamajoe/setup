@@ -45,7 +45,7 @@ in
     zig
 
     # Static site generator
-    zola
+    # zola
 
     # Java
     jdk
@@ -60,7 +60,8 @@ in
     jq
     yq-go
 
-    mongodb-tools
+    # mongodb-tools
+    github-cli
 
     cloudflared
   ];

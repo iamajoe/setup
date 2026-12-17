@@ -7,9 +7,10 @@ let
 in
 {
   # ─── opencode (AI coding agent in the terminal) ───────────────
-  environment.systemPackages = lib.mkIf userConfig.enableAi (with pkgs; [
-    opencode
-  ]);
+  environment.systemPackages = [
+    pkgs.claude-code
+    pkgs.opencode
+  ];
 
   # ─── Ollama (local LLM server) ─────────────────────────────────
   services.ollama = lib.mkIf userConfig.enableAiModel {
@@ -23,7 +24,8 @@ in
     # Note: Ollama's qwen3-coder library only ships 30b-a3b (19GB) / 480b —
     # too big for 16GB RAM. qwen2.5-coder:7b-q4_K_M (~4.7GB) is the closest
     # official 7B Q4_K_M coding model that fits this hardware.
-    loadModels = [ "qwen2.5-coder:7b-q4_K_M" ];
+    # loadModels = [ "qwen2.5-coder:7b-q4_K_M" ];
+    loadModels = [];
 
     # Tuned for 3GB VRAM + 16GB RAM + i7-7700k. llama.cpp auto-fit
     # (LLAMA_ARG_FIT, on by default) already avoids OOMing the 3GB card by

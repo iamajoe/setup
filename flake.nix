@@ -22,10 +22,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixpkgs-compass.url = "github:NixOS/nixpkgs/61e6900d4bbf3dc13c7444f7521296a4cdbde6e2";
+    # nixpkgs-compass.url = "github:NixOS/nixpkgs/61e6900d4bbf3dc13c7444f7521296a4cdbde6e2";
   };
 
-  outputs = inputs@{ self, nixpkgs, local-config, qtile-flake, herdr, nixpkgs-compass }:
+  outputs = inputs@{ self, nixpkgs, local-config, qtile-flake, herdr }:
   let
     lib = nixpkgs.lib;
     userConfig = local-config.userConfig;
@@ -34,7 +34,7 @@
     nixosConfigurations.${userConfig.flakeName} = nixpkgs.lib.nixosSystem {
       system = userConfig.system;
       specialArgs = {
-        inherit userConfig qtile-flake herdr nixpkgs-compass;
+        inherit userConfig qtile-flake herdr;
       };
 
       modules = [
@@ -47,14 +47,13 @@
         ./programs/bash.nix
         ./programs/zsh.nix
         ./programs/helix.nix
-        ./programs/tmux.nix
+        # ./programs/tmux.nix
         ./programs/herdr.nix
         ./programs/yazi.nix
         ./programs/dev.nix
-        ./programs/dev_iot.nix
-        ./programs/ai.nix
+        # ./programs/dev_iot.nix
         ./programs/services.nix
-        ./programs/syncdrive.nix
+        # ./programs/syncdrive.nix
       ]
       ++ lib.optionals userConfig.addDesktop [
         ./programs/audio.nix
@@ -67,8 +66,7 @@
         ./programs/rofi.nix
         ./programs/gaming.nix
         ./programs/sunshine.nix
-        ./programs/alacritty.nix
-        ./programs/zed.nix
+        ./programs/terminal.nix
         ./programs/via.nix
         ./programs/burner.nix
       ]
@@ -79,6 +77,10 @@
         # ./programs/claude.nix
         ./programs/stripe.nix
         ./programs/dbeaver.nix
+        ./programs/zed.nix
+      ]
+      ++ lib.optionals userConfig.enabledAi[
+        ./programs/ai.nix
       ]
       ++ lib.optionals userConfig.addNasMounts [
         ./programs/drives.nix
