@@ -79,7 +79,7 @@
         ./programs/dbeaver.nix
         ./programs/zed.nix
       ]
-      ++ lib.optionals userConfig.enabledAi[
+      ++ lib.optionals userConfig.enableAi[
         ./programs/ai.nix
       ]
       ++ lib.optionals userConfig.addNasMounts [
