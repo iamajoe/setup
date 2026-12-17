@@ -12,19 +12,19 @@ in
 
   users.users.${username}.linger = true;
 
-  systemd.user.services.userservices = {
-    description = "Docker compose stack in ~/services";
-    after = [ "default.target" "docker.service" ];
-    wantedBy = [ "default.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      WorkingDirectory = "%h/services";
-      ExecStart = "${pkgs.docker}/bin/docker compose up -d";
-      ExecStop = "${pkgs.docker}/bin/docker compose down";
-      TimeoutStartSec = 0;
-    };
-  };
+  # systemd.user.services.userservices = {
+  #   description = "Docker compose stack in ~/services";
+  #   after = [ "default.target" "docker.service" ];
+  #   wantedBy = [ "default.target" ];
+  #   serviceConfig = {
+  #     Type = "oneshot";
+  #     RemainAfterExit = true;
+  #     WorkingDirectory = "%h/services";
+  #     ExecStart = "${pkgs.docker}/bin/docker compose up -d";
+  #     ExecStop = "${pkgs.docker}/bin/docker compose down";
+  #     TimeoutStartSec = 0;
+  #   };
+  # };
 
   system.activationScripts.userservicesConfig.text = ''
     install -d -m 0755 -o ${username} -g users ${homeDir}/services
