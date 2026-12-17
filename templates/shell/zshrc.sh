@@ -8,7 +8,6 @@ plugins=(
   sudo
   docker
   colorize
-  tmux
 )
 
 source "$ZSH/oh-my-zsh.sh"
