@@ -72,14 +72,13 @@ in
       gimp          # photoshop alternative
       inkscape      # illustrator alternative
 
-      discord # goes crazy with the updates on mac
+      # discord     # NOTE: commented because it is an old version
       transmission_4-gtk
       handbrake
       google-chrome
       vlc
       kicad
       orca-slicer
-      thunderbird
 
       # CPU temp sensors for the bar's ThermalSensor widget.
       # Run `sudo sensors-detect` once after first boot to load the right kernel modules.

@@ -22,10 +22,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    solidcraft = {
+      url = "github:tangency-labs/solidcraft/6cadd4bc4ecbb1de6221fe4bfca0c13580e90b8d";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # nixpkgs-compass.url = "github:NixOS/nixpkgs/61e6900d4bbf3dc13c7444f7521296a4cdbde6e2";
   };
 
-  outputs = inputs@{ self, nixpkgs, local-config, qtile-flake, herdr }:
+  outputs = inputs@{ self, nixpkgs, local-config, qtile-flake, herdr, solidcraft }:
   let
     lib = nixpkgs.lib;
     userConfig = local-config.userConfig;
@@ -34,7 +39,7 @@
     nixosConfigurations.${userConfig.flakeName} = nixpkgs.lib.nixosSystem {
       system = userConfig.system;
       specialArgs = {
-        inherit userConfig qtile-flake herdr;
+        inherit userConfig qtile-flake herdr solidcraft;
       };
 
       modules = [
@@ -69,6 +74,8 @@
         ./programs/terminal.nix
         ./programs/via.nix
         ./programs/burner.nix
+        ./programs/solidcraft.nix
+        ./programs/mail_calendar.nix
       ]
       ++ lib.optionals userConfig.addDevApplications [
         ./programs/sublime.nix

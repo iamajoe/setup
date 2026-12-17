@@ -22,6 +22,8 @@ in
 
     # Linux-specific packages
     ++ lib.optionals isLinux [
+      htop
+      btop
     ]
 
     # macOS-specific packages
